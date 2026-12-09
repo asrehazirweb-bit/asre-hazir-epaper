@@ -2,6 +2,7 @@ import React, { useMemo, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Download, Calendar, FileText, ChevronRight, Zap, Archive, Clock } from 'lucide-react';
 import CalendarPicker from './CalendarPicker';
+import { SafeImg } from './PageImage';
 
 const EditionFeed = ({ editions, onSelect, selectedDate, onDateSelect }) => {
 
@@ -109,10 +110,15 @@ const EditionFeed = ({ editions, onSelect, selectedDate, onDateSelect }) => {
                             {/* Left: Thumbnail */}
                             <div className="relative aspect-[3/4] lg:aspect-auto overflow-hidden">
                                 {latestEdition.thumbnailUrl || latestEdition.thumbnail ? (
-                                    <img
+                                    <SafeImg
                                         src={latestEdition.thumbnailUrl || latestEdition.thumbnail}
                                         alt={latestEdition.name}
                                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                        fallback={(
+                                    <div className="w-full h-full min-h-[300px] flex items-center justify-center bg-[#1a1210]">
+                                        <FileText size={64} className="text-[#AA792D]/30" />
+                                    </div>
+                                        )}
                                     />
                                 ) : (
                                     <div className="w-full h-full min-h-[300px] flex items-center justify-center bg-[#1a1210]">
@@ -219,11 +225,19 @@ const EditionCard = ({ edition, idx, onSelect, onDownload }) => (
         {/* Thumbnail */}
         <div className="relative aspect-[3/4] rounded-[2rem] overflow-hidden border border-gray-100 group-hover:border-[#AA792D]/40 transition-all duration-500 shadow-lg group-hover:shadow-[0_20px_50px_rgba(170,121,45,0.2)] bg-gray-50">
             {edition.thumbnailUrl || edition.thumbnail ? (
-                <img
+                <SafeImg
                     src={edition.thumbnailUrl || edition.thumbnail}
                     alt={edition.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-95"
                     loading="lazy"
+                    fallback={(
+                <div className="w-full h-full flex flex-col items-center justify-center gap-4 text-center p-8">
+                    <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-inner">
+                        <FileText size={28} className="text-[#AA792D]/30" />
+                    </div>
+                    <span className="text-[9px] font-black text-gray-300 uppercase tracking-widest">No Preview</span>
+                </div>
+                    )}
                 />
             ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center gap-4 text-center p-8">

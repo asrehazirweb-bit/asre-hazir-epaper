@@ -110,3 +110,7 @@ h4,
 .epaper-image {
   cursor: default !important;
 }
+/* Shimmer for e-paper page skeletons */
+@keyframes epaper-shimmer {
+  100% { transform: translateX(100%); }
+}

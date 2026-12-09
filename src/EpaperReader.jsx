@@ -6,6 +6,7 @@ import { collection, query, onSnapshot, where, orderBy } from 'firebase/firestor
 import EditionFeed from './components/EditionFeed';
 import DocumentSidebar from './components/DocumentSidebar';
 import CalendarPicker from './components/CalendarPicker';
+import PageImage from './components/PageImage';
 import {
     Loader2, Newspaper, ChevronLeft, Sidebar as SidebarIcon, LayoutGrid, User,
     Download, Maximize2, ZoomIn, ZoomOut, AlertCircle, X, Menu, Calendar
@@ -336,11 +337,10 @@ const EpaperReader = () => {
                                                 className="relative bg-white shadow-2xl rounded-[0.5rem] lg:rounded-[1rem] overflow-hidden border border-gray-100 w-full"
                                                 style={{ width: isMobile ? '100%' : `${zoom}%` }}
                                             >
-                                                <img
+                                                <PageImage
                                                     src={page.imageUrl}
-                                                    alt={`Page ${idx + 1}`}
-                                                    className="w-full h-auto block"
-                                                    loading="lazy"
+                                                    pageNumber={page.pageNumber || idx + 1}
+                                                    eager={idx < 2}
                                                 />
                                                 <div className="absolute top-3 left-3 lg:top-6 lg:left-6 px-3 lg:px-4 py-1 lg:py-1.5 bg-black/70 text-white text-[7px] lg:text-[8px] font-black uppercase tracking-widest rounded-lg backdrop-blur-md">
                                                     Page {page.pageNumber || idx + 1}

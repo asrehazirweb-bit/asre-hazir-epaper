@@ -1,5 +1,6 @@
 import React from 'react';
 import { FileText, Calendar, ChevronRight, X } from 'lucide-react';
+import { SafeImg } from './PageImage';
 
 const DocumentSidebar = ({ editions, selectedEditionId, onSelect, onClose }) => {
     return (
@@ -35,10 +36,15 @@ const DocumentSidebar = ({ editions, selectedEditionId, onSelect, onClose }) => 
                                 }`}
                             >
                                 {doc.thumbnailUrl || doc.thumbnail ? (
-                                    <img
+                                    <SafeImg
                                         src={doc.thumbnailUrl || doc.thumbnail}
                                         alt={doc.name}
                                         className={`w-full h-full object-cover transition-all duration-700 ${isActive ? 'opacity-100' : 'opacity-60 grayscale group-hover:opacity-100 group-hover:grayscale-0'}`}
+                                        fallback={(
+                                    <div className="w-full h-full bg-gray-50 flex items-center justify-center">
+                                        <FileText size={20} className="text-gray-200" />
+                                    </div>
+                                        )}
                                     />
                                 ) : (
                                     <div className="w-full h-full bg-gray-50 flex items-center justify-center">
